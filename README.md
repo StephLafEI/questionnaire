@@ -136,3 +136,7 @@ résultat.
   l'éditeur est identique au bloc.
 - Pas essayé : Odoo 17 et 18, une instance Odoo Online, l'interface en
   français.
+
+## Licence
+
+MIT, voir `LICENSE`.

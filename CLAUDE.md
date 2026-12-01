@@ -1,7 +1,8 @@
 Un questionnaire à score en marque blanche : un bloc HTML qui se colle dans une page de site — Odoo d'abord —, sans serveur. Le contenu s'écrit en YAML, `npm run construire` fait le bloc.
 
 ## Marque blanche
-Le dépôt ne nomme personne : ni la personne pour qui un questionnaire est construit, ni son site, ni sa marque — ni la marque de celui qui le construit. Pas dans le code, l'exemple, les tests, et pas davantage dans un commit, une issue ou une PR. L'auteur et le co-auteur d'un commit sont des métadonnées, pas du contenu.
+**Le dépôt est public** (#5) : tout ce qui s'y écrit se publie, code, commit, issue, PR et commentaire compris.
+Le dépôt ne nomme personne : ni la personne pour qui un questionnaire est construit, ni son site, ni sa marque — ni la marque de celui qui le construit. Pas dans le code, l'exemple, les tests, et pas davantage dans un commit, une issue ou une PR. L'auteur et le co-auteur d'un commit sont des métadonnées, pas du contenu. Une seule exception, nommée : `LICENSE` porte son titulaire, Lafargue Stéphane EI, par décision (#5).
 Aucun lien ni courriel en dur : un test le vérifie. Les noms, eux, se relisent avant chaque commit — un test ne peut pas les lister sans les écrire.
 Le contenu réel ne se commite jamais, où qu'il soit posé : `*.yaml` et `*.yml` sont ignorés partout, sauf l'exemple et celui des tests, et `dist/` aussi. Le glob compte plus que le nom.
 

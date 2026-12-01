@@ -2,6 +2,7 @@
   "name": "questionnaire",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "Un questionnaire à score, en marque blanche : un bloc à coller dans une page, sans serveur.",
   "type": "module",
   "engines": {
