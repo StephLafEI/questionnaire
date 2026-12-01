@@ -1,0 +1,221 @@
+/*
+ * Le questionnaire, dans sa racine fantôme. Les variables --q-* sont posées
+ * à la construction, depuis l'apparence du contenu ; les fonds teintés y sont
+ * déjà calculés, et leur contraste vérifié.
+ *
+ * Le site qui accueille le bloc ne déteint que par ce qui s'hérite : tout ce
+ * qui compte est reposé ici. Odoo centre son bloc de code par défaut, d'où
+ * l'alignement à gauche.
+ */
+
+:host {
+  display: block;
+  color: var(--q-texte);
+  font-family: var(--q-police);
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: normal;
+  text-align: left;
+  text-transform: none;
+  white-space: normal;
+  word-spacing: normal;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.questionnaire {
+  container-type: inline-size;
+  max-width: var(--q-largeur);
+  margin: 0 auto;
+}
+
+p {
+  margin: 0.75rem 0;
+}
+
+.texte,
+.bandeau-texte {
+  white-space: pre-line;
+}
+
+/* Le focus posé par le script, après une réponse, ne s'entoure pas : seul
+   le clavier en montre un. */
+[tabindex='-1']:focus {
+  outline: none;
+}
+
+.logo {
+  display: block;
+  max-width: 8rem;
+  max-height: 5rem;
+  margin: 0 0 0.75rem;
+}
+
+.titre {
+  margin: 0.25rem 0 0.5rem;
+  color: var(--q-texte);
+  font-family: inherit;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* --- La réaction à la réponse précédente : un bandeau fin, étiqueté, au-dessus
+   de tout. En carte juste avant la question, elle se lisait comme elle. */
+
+.bandeau {
+  margin: 0 0 1rem;
+  padding: 0.5rem 0.95rem;
+  border-left: 3px solid var(--q-couleur);
+  border-radius: calc(var(--q-arrondi) * 0.6);
+  background: var(--q-fond-juste);
+  font-size: 0.95rem;
+}
+
+.bandeau-faux {
+  border-left-color: var(--q-seconde);
+  background: var(--q-fond-faux);
+}
+
+.bandeau p {
+  margin: 0.1rem 0;
+}
+
+.bandeau .bandeau-etiquette {
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+/* --- La question et ses choix, une seule carte : l'élément le plus marqué. */
+
+.carte {
+  margin-top: 1.25rem;
+  padding: 1.15rem 1.15rem 1.25rem;
+  border: 1.5px solid var(--q-bord);
+  border-radius: var(--q-arrondi);
+  background: var(--q-fond-carte);
+  box-shadow: 0 12px 28px -20px var(--q-ombre);
+}
+
+.rang,
+.pastille {
+  display: inline-block;
+  margin: 0;
+  padding: 0.15rem 0.75rem;
+  border-radius: 999px;
+  background: var(--q-couleur);
+  color: var(--q-sur-couleur);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.question {
+  margin: 0.55rem 0 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.question p {
+  margin: 0.2rem 0;
+}
+
+.choix {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+@container (min-width: 34rem) {
+  .choix {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.choix-bouton {
+  min-height: 3.25rem;
+  padding: 0.75rem 1.1rem;
+  border: 1.5px solid var(--q-bord);
+  border-radius: calc(var(--q-arrondi) * 0.75);
+  background: var(--q-fond);
+  color: var(--q-texte);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.choix-bouton:hover {
+  border-color: var(--q-couleur);
+  transform: translateY(-1px);
+}
+
+.choix-bouton:focus-visible,
+.recommencer:focus-visible {
+  outline: 3px solid var(--q-couleur);
+  outline-offset: 2px;
+}
+
+/* --- Le résultat. */
+
+.pastille {
+  margin-bottom: 0.35rem;
+}
+
+.verdict {
+  margin: 0.75rem 0 0.25rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.ligne {
+  margin: 0.4rem 0 1rem;
+  font-size: 1.15rem;
+  font-style: italic;
+}
+
+.mot {
+  margin: 1.5rem 0;
+  padding: 1rem 1.2rem;
+  border-radius: calc(var(--q-arrondi) * 0.75);
+  background: var(--q-fond-mot);
+}
+
+.mot p {
+  margin: 0.3rem 0;
+}
+
+.recommencer {
+  padding: 0.7rem 1.3rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--q-couleur);
+  color: var(--q-sur-couleur);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .choix-bouton {
+    transition: none;
+  }
+
+  .choix-bouton:hover {
+    transform: none;
+  }
+}

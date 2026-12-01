@@ -1,0 +1,51 @@
+# Exemple de questionnaire.
+#
+# Copier en `contenu/questionnaire.yaml`, remplir chaque [À ÉCRIRE], puis
+# `npm run construire`. Un fichier faux ne construit rien, et l'erreur dit la
+# ligne. Tant qu'il reste un [À ÉCRIRE], seul `--brouillon` construit.
+
+# --- L'apparence. Tout est facultatif : sans réglage, des couleurs neutres
+# et la police du site qui accueille le bloc.
+apparence:
+  couleur: "#4f46e5"        # la couleur principale : pastilles, liserés, bouton
+  seconde: "#b7791f"        # la couleur d'une réponse à côté et du petit mot
+  texte: "#1f2430"          # le texte ; contraste d'au moins 4,5 avec chaque fond
+  fond: "#ffffff"           # le fond des boutons de réponse
+  police: inherit           # « inherit » prend celle du site ; sinon une famille CSS
+  arrondi: 14               # l'arrondi des cartes, en pixels
+  largeur: 44               # la largeur maximale, en rem
+  # logo: https://…         # facultatif : une image en https, au-dessus du titre
+  # logo_alt: "…"           # facultatif : son texte de remplacement ; vide, elle est décorative
+
+# --- Les libellés de l'interface. Facultatifs : sans eux, ceux-ci, en
+# tutoyant. Les accolades sont remplacées.
+# textes:
+#   question: "Question {rang} sur {total}"
+#   reponse_precedente: "Ta réponse précédente"
+#   resultat: "Résultat"
+#   recommencer: "Recommencer"
+#   attente: "Le questionnaire s’affiche ici, sur la page publiée."
+
+# --- Le questionnaire. Une question à la fois : on clique, on n'écrit rien.
+# « bonne » recopie l'un des choix. Juste ou non, la question est faite : la
+# réaction (« juste » ou « faux ») s'affiche au-dessus de la suivante.
+titre: "[À ÉCRIRE]"
+introduction: "[À ÉCRIRE]"            # facultatif : sur la première question seulement
+questions:
+  - question: "[À ÉCRIRE] Première question"
+    choix: ["[À ÉCRIRE] A", "[À ÉCRIRE] B", "[À ÉCRIRE] C"]
+    bonne: "[À ÉCRIRE] A"
+    juste: "[À ÉCRIRE]"
+    faux: "[À ÉCRIRE]"
+  - question: "[À ÉCRIRE] Deuxième question"
+    choix: ["[À ÉCRIRE] Oui", "[À ÉCRIRE] Non"]
+    bonne: "[À ÉCRIRE] Non"
+    juste: "[À ÉCRIRE]"
+    faux: "[À ÉCRIRE]"
+verdict: "[À ÉCRIRE] {score} sur {total}"   # {score}, les réponses justes, obligatoire ; {total}, facultatif
+lignes:                                     # selon le score : chacune vaut jusqu'à « jusqua » compris
+  - jusqua: 1
+    texte: "[À ÉCRIRE]"
+  - jusqua: 2                               # la dernière couvre le sans-faute
+    texte: "[À ÉCRIRE]"
+mot: "[À ÉCRIRE]"                           # facultatif : un petit mot sous le résultat

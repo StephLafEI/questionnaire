@@ -1,0 +1,5 @@
+node_modules/
+dist/
+# Le contenu réel n'est jamais commité : seul l'exemple l'est.
+contenu/*
+!contenu/questionnaire.exemple.yaml

@@ -1,0 +1,18 @@
+{
+  "name": "questionnaire",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Un questionnaire à score, en marque blanche : un bloc à coller dans une page, sans serveur.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "construire": "node scripts/construire.js",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "jsdom": "^27.0.0",
+    "yaml": "^2.9.1"
+  }
+}
