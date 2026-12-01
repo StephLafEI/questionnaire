@@ -21,8 +21,16 @@ function erreurDe(remplacer) {
 test('l’exemple se lit, et chacun de ses textes est à écrire', () => {
   const contenu = lireContenu(EXEMPLE, 'exemple');
   assert.equal(contenu.questions.length, 2);
-  assert.equal(compterAEcrire(EXEMPLE), 21);
+  assert.equal(compterAEcrire(EXEMPLE), 19);
   assert.ok(contenu.titre.includes(A_ECRIRE));
+});
+
+test('l’exemple rempli ne compte plus rien : ses commentaires peuvent nommer l’emplacement', () => {
+  assert.ok(EXEMPLE.split('\n').some((l) => l.trimStart().startsWith('#') && l.includes(A_ECRIRE)), 'le cas éprouvé existe');
+  const rempli = EXEMPLE.split('\n')
+    .map((l) => (l.trimStart().startsWith('#') ? l : l.replaceAll(A_ECRIRE, 'Texte')))
+    .join('\n');
+  assert.equal(compterAEcrire(rempli), 0);
 });
 
 test('le contenu de test : bonne réponse par son rang, sans casse ni accent', () => {
@@ -69,15 +77,22 @@ test('un logo hors https : refusé', () => {
   }
 });
 
-test('une police qui sortirait de sa déclaration : refusée', () => {
-  assert.match(
-    erreurDe((s) => s.replace('"Georgia, serif"', '"Georgia; } :host { display: none"')),
-    /apparence\.police : .* sans ; ni accolade/,
-  );
+test('une police qui sortirait de sa déclaration, ou de sa chaîne : refusée', () => {
+  const remplacer = (police) => (s) => s.replace('police: "Georgia, serif"', `police: '${police.replace(/'/g, "''")}'`);
+  for (const police of ['Georgia; } :host { display: none', '"Georgia', 'Georgia, "Open Sans', "'Open Sans\"", 'Georgia,']) {
+    assert.match(erreurDe(remplacer(police)), /apparence\.police : .* guillemets appariés, sans ; ni accolade/, police);
+  }
+});
+
+test('une police en noms nus ou entre guillemets appariés : acceptée', () => {
+  for (const police of ['inherit', 'Georgia, serif', '"Open Sans", sans-serif', "'Fira Sans Condensed', Arial, sans-serif"]) {
+    const contenu = lireContenu(SOURCE_TEST.replace('police: "Georgia, serif"', `police: '${police.replace(/'/g, "''")}'`), 'essai');
+    assert.equal(contenu.apparence.police, police);
+  }
 });
 
 test('une couleur qui n’en est pas une : refusée', () => {
-  assert.match(erreurDe((s) => s.replace('"#0f766e"', '"teal"')), /apparence\.couleur : « teal » : une couleur en #rrggbb/);
+  assert.match(erreurDe((s) => s.replace('"#0f766e"', '"teal"')), /apparence\.couleur : « teal » : une couleur en #rrggbb ou #rgb/);
 });
 
 test('un texte illisible sur son fond : refusé, contraste chiffré', () => {

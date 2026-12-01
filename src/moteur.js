@@ -2,7 +2,8 @@
  * Le moteur du questionnaire, exécuté dans le navigateur. Une question à la
  * fois ; la réaction à la réponse arrive en bandeau étiqueté au-dessus de la
  * question suivante, pour ne pas se lire comme elle. Rien ne quitte la page :
- * ni requête, ni cookie, ni stockage. Recharger, c'est recommencer.
+ * ni cookie, ni stockage, et aucune requête hors le logo, s'il y en a un,
+ * chargé sans référent. Recharger, c'est recommencer.
  *
  * Écrit sans chevron ni esperluette : collé dans le bloc de code d'une page
  * Odoo, le script est rangé dans une vue XML, où ces caractères s'échappent.
@@ -78,6 +79,8 @@ function questionnaire(hote, contenu, style) {
   function logo(parent) {
     if (!contenu.apparence.logo) return;
     var image = element('img', 'logo');
+    // Son hôte apprend l'adresse du visiteur, pas la page qu'il lit.
+    image.setAttribute('referrerpolicy', 'no-referrer');
     image.src = contenu.apparence.logo;
     image.alt = contenu.apparence.logoAlt;
     parent.appendChild(image);

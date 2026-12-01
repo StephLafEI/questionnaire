@@ -6,9 +6,10 @@ question suivante ; à la fin, le vrai score, une ligne selon le score, un petit
 mot, et « Recommencer ». Les couleurs, la police, le logo et les libellés se
 règlent ; le contenu s'écrit dans un fichier YAML.
 
-Aucun serveur : un bloc HTML d'une dizaine de kilo-octets, un script et son
-contenu. Rien ne quitte le navigateur — ni requête, ni cookie, ni stockage — et
-recharger la page, c'est recommencer.
+Aucun serveur : un bloc HTML d'une douzaine de kilo-octets, un script et son
+contenu. Rien ne quitte le navigateur — ni cookie, ni stockage, et aucune
+requête hors le logo s'il y en a un — et recharger la page, c'est
+recommencer.
 
 ## Construire
 
@@ -27,8 +28,8 @@ npm test
 - `apercu.html`, la même chose dans une page autonome : l'ouvrir dans un
   navigateur pour essayer avant de coller.
 
-Le contenu réel n'est jamais commité : `contenu/` ne garde que l'exemple, et
-`dist/` est ignoré.
+Le contenu réel n'est jamais commité : tout fichier `.yaml` ou `.yml` est
+ignoré, où qu'il soit, sauf l'exemple et celui des tests, et `dist/` aussi.
 
 ## Le contenu
 
@@ -42,7 +43,9 @@ champ. Un fichier faux ne construit rien, et l'erreur nomme la ligne.
   couvre le sans-faute ;
 - `apparence` : la couleur principale, une seconde (réponse à côté, petit mot),
   le texte, le fond, la police (`inherit` prend celle du site), l'arrondi, la
-  largeur, un logo en `https://`. Le texte doit se lire sur chaque fond : la
+  largeur, un logo en `https://`. Les couleurs s'écrivent `#rrggbb` ou `#rgb`.
+  Le questionnaire a son propre fond, `fond` : lui donner la couleur de la page
+  pour qu'il s'y fonde. Le texte doit se lire sur chaque fond : la
   construction refuse un contraste sous 4,5 et dit lequel ;
 - `textes` remplace les libellés de l'interface, tutoyés par défaut.
 
@@ -62,7 +65,7 @@ relevés.
    `dist/bloc.html`, puis **Save** dans la fenêtre.
 5. **Save** en haut à droite, pour la page.
 
-En mode édition, le bloc affiche « Le questionnaire s'affiche ici, sur la page
+En mode édition, le bloc affiche « Le questionnaire s’affiche ici, sur la page
 publiée. » : Odoo n'exécute pas les scripts dans l'éditeur, c'est attendu. Le
 questionnaire paraît dès la sortie de l'édition.
 
@@ -93,7 +96,8 @@ résultat.
   les lit. C'est un jeu, pas un examen.
 - La progression ne se garde pas : recharger, c'est recommencer.
 - Le logo, s'il y en a un, est la seule ressource chargée, depuis l'adresse
-  donnée.
+  donnée : son hôte voit l'adresse IP du visiteur, pas la page, puisqu'il est
+  chargé sans référent.
 
 ## Vérifié
 

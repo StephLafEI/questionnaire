@@ -1,8 +1,9 @@
 Un questionnaire à score en marque blanche : un bloc HTML qui se colle dans une page de site — Odoo d'abord —, sans serveur. Le contenu s'écrit en YAML, `npm run construire` fait le bloc.
 
 ## Marque blanche
-Le dépôt ne nomme personne : ni la personne pour qui un questionnaire est construit, ni son site, ni sa marque — ni la marque de celui qui le construit. Pas dans le code, l'exemple, les tests, et pas davantage dans un commit, une issue ou une PR. Aucune adresse en dur ; un test le vérifie.
-Le contenu réel ne se commite jamais : `contenu/` ne garde que l'exemple, `dist/` est ignoré. Le glob compte plus que le nom.
+Le dépôt ne nomme personne : ni la personne pour qui un questionnaire est construit, ni son site, ni sa marque — ni la marque de celui qui le construit. Pas dans le code, l'exemple, les tests, et pas davantage dans un commit, une issue ou une PR. L'auteur et le co-auteur d'un commit sont des métadonnées, pas du contenu.
+Aucun lien ni courriel en dur : un test le vérifie. Les noms, eux, se relisent avant chaque commit — un test ne peut pas les lister sans les écrire.
+Le contenu réel ne se commite jamais, où qu'il soit posé : `*.yaml` et `*.yml` sont ignorés partout, sauf l'exemple et celui des tests, et `dist/` aussi. Le glob compte plus que le nom.
 
 ## Textes
 Aucun texte de contenu ne s'invente : l'exemple porte `[À ÉCRIRE]`, et la construction refuse d'en livrer un sans `--brouillon`. Un texte fourni ne se réécrit pas sans demande.
@@ -10,10 +11,10 @@ Les libellés de l'interface (`TEXTES` de `src/contenu.js`) sont écrits faute d
 Une réponse à côté n'est jamais un échec : une réaction, puis la suite. La réaction est un bandeau fin, étiqueté « Ta réponse précédente », au-dessus de la question suivante : en carte juste avant la question, elle se lisait comme elle.
 
 ## Invariants
-Rien ne quitte le navigateur : ni requête, ni cookie, ni stockage. Le contenu ne passe jamais par `innerHTML` : un texte reste du texte. Un test liste ce que le moteur n'emploie pas.
+Rien ne quitte le navigateur : ni cookie, ni stockage, et aucune requête hors le logo, chargé sans référent. Le contenu ne passe jamais par une API qui lit du HTML (`innerHTML` et ses cousins) : un texte reste du texte. Un test liste ce que le moteur n'emploie pas, et la seule adresse qu'il charge.
 Le script du bloc ne porte ni `<`, ni `>`, ni `&`. Odoo range le bloc dans une vue XML qui les échappe ; Odoo 19 les rend intacts à l'affichage, mesuré le 2026-12-01 avec un script témoin — c'est donc une marge, pour les autres versions et les autres chemins. Le contenu et la feuille entrent par `enLitteral`, qui les échappe en Unicode ; le moteur s'écrit sans fonction fléchée, sans comparaison par chevron, sans `&&`. Un test lit le bloc construit.
 Le rendu vit dans une racine fantôme : la feuille du site n'y entre pas. Ce qui s'hérite y est reposé — Odoo centre son bloc de code par défaut, d'où `text-align: left` sur `:host`.
-Le texte se lit sur chaque fond, ou rien ne se construit : contraste d'au moins 4,5, calculé sur les teintes mêmes que la feuille reçoit (`TEINTES`), jamais sur un `color-mix` du navigateur. Le texte d'une pastille pleine est noir ou blanc, le mieux lisible.
+Le texte se lit sur chaque fond, ou rien ne se construit : contraste d'au moins 4,5, calculé sur les teintes mêmes que la feuille reçoit (`TEINTES`), jamais sur un `color-mix` du navigateur. Le questionnaire a son propre fond, `fond` : aucun texte ne se pose sur la page du site, dont la construction ne connaît pas la couleur. Le texte d'une pastille pleine est noir ou blanc, le mieux lisible.
 Un double clic ne répond pas à la question suivante : le deuxième clic (`detail` supérieur à 1) et tout clic dans les 350 ms d'un rendu après réponse sont ignorés. Au chargement, aucune garde.
 Les bonnes réponses partent au navigateur : c'est un jeu, pas un examen, et le README le dit.
 

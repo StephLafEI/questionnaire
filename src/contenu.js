@@ -45,9 +45,11 @@ export const TEINTES = {
 };
 
 const COULEUR = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i;
-// Une famille de polices CSS : lettres, chiffres, espaces, virgules, tirets,
-// guillemets. Ni point-virgule ni accolade : rien qui sorte de la déclaration.
-const POLICE = /^[\p{L}\p{N} ,'"-]{1,200}$/u;
+// Une famille de polices CSS, nom par nom entre les virgules : nu, ou entre
+// guillemets appariés. Ni point-virgule ni accolade, et pas de guillemet seul,
+// qui ouvrirait une chaîne CSS jusqu'à la déclaration suivante.
+const NOM_DE_POLICE = /^(?:[\p{L}\p{N} -]+|"[\p{L}\p{N} -]+"|'[\p{L}\p{N} -]+')$/u;
+const estUnePolice = (valeur) => valeur.length <= 200 && valeur.split(',').every((nom) => NOM_DE_POLICE.test(nom.trim()));
 
 /** Compare deux textes sans casse, sans accents, sans ponctuation. */
 export function normaliser(texte) {
@@ -71,9 +73,17 @@ export function chargerContenu(fichier) {
   return lireContenu(source, fichier);
 }
 
-/** Le nombre d'emplacements encore à écrire. */
+/**
+ * Le nombre d'emplacements encore à écrire, dans les valeurs seulement : les
+ * commentaires du fichier ont le droit d'en parler.
+ */
 export function compterAEcrire(source) {
-  return source.split(A_ECRIRE).length - 1;
+  const compter = (valeur) => {
+    if (typeof valeur === 'string') return valeur.split(A_ECRIRE).length - 1;
+    if (valeur && typeof valeur === 'object') return Object.values(valeur).reduce((n, v) => n + compter(v), 0);
+    return 0;
+  };
+  return compter(YAML.parse(source));
 }
 
 export function lireContenu(source, nom = 'contenu') {
@@ -195,13 +205,15 @@ function valider(brut, nom, ligneDe) {
     const valeur = texte(a[cle], `apparence.${cle}`, { optionnel: true });
     if (valeur === null) return APPARENCE[cle];
     if (!COULEUR.test(valeur)) {
-      signaler(`apparence.${cle}`, `« ${valeur} » : une couleur en #rrggbb`);
+      signaler(`apparence.${cle}`, `« ${valeur} » : une couleur en #rrggbb ou #rgb`);
       return APPARENCE[cle];
     }
     return valeur.toLowerCase();
   };
   const police = texte(a.police, 'apparence.police', { optionnel: true }) ?? APPARENCE.police;
-  if (!POLICE.test(police)) signaler('apparence.police', `« ${police} » : une famille de polices, sans ; ni accolade`);
+  if (!estUnePolice(police)) {
+    signaler('apparence.police', `« ${police} » : des noms séparés par des virgules, nus ou entre guillemets appariés, sans ; ni accolade`);
+  }
   const apparence = {
     couleur: couleur('couleur'),
     seconde: couleur('seconde'),

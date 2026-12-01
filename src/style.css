@@ -29,10 +29,17 @@
   box-sizing: border-box;
 }
 
+/* Le questionnaire a son propre fond : tout son texte se pose ainsi sur une
+   couleur dont le contraste est vérifié, jamais sur celle du site, que la
+   construction ne connaît pas. Pour qu'il se fonde dans la page, `fond`
+   prend la couleur de la page. */
 .questionnaire {
   container-type: inline-size;
   max-width: var(--q-largeur);
   margin: 0 auto;
+  padding: 1.25rem;
+  border-radius: var(--q-arrondi);
+  background: var(--q-fond);
 }
 
 p {

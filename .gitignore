@@ -1,5 +1,10 @@
 node_modules/
 dist/
-# Le contenu réel n'est jamais commité : seul l'exemple l'est.
+# Le contenu réel n'est jamais commité, où qu'il soit posé : le script de
+# construction prend n'importe quel chemin. Seuls l'exemple et celui des
+# tests le sont.
+*.yaml
+*.yml
 contenu/*
 !contenu/questionnaire.exemple.yaml
+!tests/questionnaire-test.yaml

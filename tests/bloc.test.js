@@ -38,10 +38,30 @@ test('le navigateur ne reçoit que ce qu’il affiche', () => {
   assert.doesNotMatch(script, /questionnaire-test\.yaml/);
 });
 
-test('rien ne quitte la page : ni requête, ni cookie, ni stockage', () => {
-  for (const interdit of ['fetch', 'XMLHttpRequest', 'sendBeacon', 'WebSocket', 'cookie', 'localStorage', 'sessionStorage', 'indexedDB', 'innerHTML', 'eval', 'Function(']) {
-    assert.ok(!MOTEUR.includes(interdit), `le moteur emploie ${interdit}`);
-  }
+test('rien ne quitte la page : ni cookie, ni stockage, ni requête hors le logo', () => {
+  const interdits = [
+    // Ce qui envoie ou garde.
+    'fetch', 'XMLHttpRequest', 'sendBeacon', 'WebSocket', 'EventSource', 'cookie', 'localStorage', 'sessionStorage', 'indexedDB',
+    // Ce qui interprète du texte comme du HTML ou du code.
+    'innerHTML', 'outerHTML', 'insertAdjacentHTML', 'document.write', 'srcdoc', 'createContextualFragment', 'DOMParser', 'eval', 'Function(', 'setAttribute(\'on',
+  ];
+  for (const interdit of interdits) assert.ok(!MOTEUR.includes(interdit), `le moteur emploie ${interdit}`);
+  // Une seule adresse chargée : celle du logo, sans référent.
+  assert.deepEqual(MOTEUR.match(/\.(?:src|href|action)\s*=/g), ['.src =']);
+  assert.match(MOTEUR, /setAttribute\('referrerpolicy', 'no-referrer'\);\s*image\.src = contenu\.apparence\.logo;/);
+});
+
+test('un logo dont l’adresse porte une esperluette : le script n’en porte toujours pas', () => {
+  const contenu = contenuTest();
+  contenu.apparence.logo = 'https://exemple.test/logo.png?l=1&h=2';
+  const script = scriptDuBloc(construireBloc(contenu));
+  assert.doesNotMatch(script, /[<>&]/);
+  assert.ok(script.includes('l=1\\u0026h=2'));
+});
+
+test('le questionnaire a son propre fond, celui dont le contraste est vérifié', () => {
+  const style = fs.readFileSync(new URL('../src/style.css', import.meta.url), 'utf8');
+  assert.match(style, /\.questionnaire \{[^}]*background: var\(--q-fond\);/);
 });
 
 test('une même construction donne le même bloc ; un autre contenu, un autre hôte', () => {
@@ -72,11 +92,16 @@ test('la page autonome : langue, encodage, fenêtre, pas d’indexation', () => 
   assert.match(page, /<title>Le test des tests<\/title>/);
 });
 
-test('le dépôt ne nomme personne : le code, l’exemple et les tests sont neutres', () => {
-  // La marque blanche : aucune adresse en dur, aucun domaine propre à un site.
-  const fichiers = ['../src/moteur.js', '../src/style.css', '../src/bloc.js', '../src/contenu.js', '../contenu/questionnaire.exemple.yaml'];
+test('aucune adresse en dur : ni lien, ni courriel', () => {
+  // La marque blanche se relit, aucun test ne peut lister les noms à taire
+  // sans les écrire ; celui-ci ne tient que les adresses.
+  const fichiers = [
+    '../src/moteur.js', '../src/style.css', '../src/bloc.js', '../src/contenu.js', '../src/couleurs.js',
+    '../scripts/construire.js', '../contenu/questionnaire.exemple.yaml', '../README.md', '../CLAUDE.md',
+  ];
   for (const f of fichiers) {
     const texte = fs.readFileSync(new URL(f, import.meta.url), 'utf8');
-    assert.doesNotMatch(texte, /https?:\/\/(?!…)[a-z0-9]/i, `${f} porte une adresse`);
+    assert.doesNotMatch(texte, /https?:\/\/(?!…)[a-z0-9]/i, `${f} porte un lien`);
+    assert.doesNotMatch(texte, /[a-z0-9._-]+@[a-z0-9-]+\.[a-z]{2,}/i, `${f} porte un courriel`);
   }
 });

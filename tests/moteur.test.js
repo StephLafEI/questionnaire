@@ -106,6 +106,23 @@ test('le contenu reste du texte : rien ne s’exécute, rien ne s’interprète'
   assert.equal(dom.window.pirate, undefined);
 });
 
+test('le logo : au-dessus du titre, sans référent, son texte de remplacement', async () => {
+  const { contenuTest } = await import('./aides.js');
+  const contenu = contenuTest();
+  contenu.apparence.logo = 'https://exemple.test/logo.png';
+  contenu.apparence.logoAlt = 'Le logo';
+  const { $ } = ouvrir(contenu);
+  const image = $('.logo');
+  assert.equal(image.getAttribute('src'), 'https://exemple.test/logo.png');
+  assert.equal(image.getAttribute('referrerpolicy'), 'no-referrer');
+  assert.equal(image.alt, 'Le logo');
+  assert.equal(image.nextElementSibling, $('.titre'));
+});
+
+test('sans logo, aucune image', () => {
+  assert.equal(ouvrir().$('img'), null);
+});
+
 test('sans script, le texte d’attente reste à sa place', async () => {
   const { JSDOM } = await import('jsdom');
   const { construirePage, construireBloc } = await import('../src/bloc.js');

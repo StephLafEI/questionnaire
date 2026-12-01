@@ -6,11 +6,11 @@
 
 # --- L'apparence. Tout est facultatif : sans réglage, des couleurs neutres
 # et la police du site qui accueille le bloc.
-apparence:
+apparence:                  # couleurs en #rrggbb ou #rgb
   couleur: "#4f46e5"        # la couleur principale : pastilles, liserés, bouton
   seconde: "#b7791f"        # la couleur d'une réponse à côté et du petit mot
   texte: "#1f2430"          # le texte ; contraste d'au moins 4,5 avec chaque fond
-  fond: "#ffffff"           # le fond des boutons de réponse
+  fond: "#ffffff"           # le fond du questionnaire et des réponses ; celui de la page pour qu'il s'y fonde
   police: inherit           # « inherit » prend celle du site ; sinon une famille CSS
   arrondi: 14               # l'arrondi des cartes, en pixels
   largeur: 44               # la largeur maximale, en rem
