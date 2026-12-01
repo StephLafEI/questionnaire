@@ -1,0 +1,32 @@
+# Le questionnaire des tests : trois questions, des textes repérables, et un
+# texte qui tente de fermer le script.
+apparence:
+  couleur: "#0f766e"
+  police: "Georgia, serif"
+titre: "Le test des tests"
+introduction: "Trois questions.\n\nAucune n'est piégée."
+questions:
+  - question: "Quelle couleur a le ciel ?"
+    choix: ["Bleu", "Vert", "À carreaux"]
+    bonne: "bleu"
+    juste: "Réaction juste 1"
+    faux: "Réaction fausse 1"
+  - question: "</script><script>window.pirate = 1</script> & <b>gras</b> ?"
+    choix: ["Oui", "Non"]
+    bonne: "Non"
+    juste: "Réaction juste 2"
+    faux: "Réaction fausse 2"
+  - question: "Combien font deux et deux ?"
+    choix: ["Trois", "Quatre"]
+    bonne: "Quatre"
+    juste: "Réaction juste 3"
+    faux: "Réaction fausse 3"
+verdict: "Tu as {score} bonnes réponses sur {total}."
+lignes:
+  - jusqua: 1
+    texte: "Ligne basse"
+  - jusqua: 2
+    texte: "Ligne moyenne"
+  - jusqua: 3
+    texte: "Ligne haute"
+mot: "Le petit mot."
