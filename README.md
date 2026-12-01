@@ -28,6 +28,13 @@ npm test
 - `apercu.html`, la même chose dans une page autonome : l'ouvrir dans un
   navigateur pour essayer avant de coller.
 
+Un contenu posé ailleurs se construit en donnant son chemin, et `--brouillon`
+s'y ajoute au besoin :
+
+```sh
+npm run construire -- chemin/vers/questionnaire.yaml
+```
+
 Le contenu réel n'est jamais commité : tout fichier `.yaml` ou `.yml` est
 ignoré, où qu'il soit, sauf l'exemple et celui des tests, et `dist/` aussi.
 
@@ -57,12 +64,31 @@ construit, pour un aperçu : un bloc collé publierait l'emplacement.
 Mesuré sur Odoo 19, interface en anglais ; les libellés français n'ont pas été
 relevés.
 
+On colle le fichier `dist/bloc.html` **en entier**, une douzaine de milliers de
+caractères. Sous Windows, cette commande le met dans le presse-papiers :
+
+```powershell
+Get-Content -Raw -Encoding UTF8 dist\bloc.html | Set-Clipboard
+```
+
+Un collage complet commence par l'élément hôte et finit par la fermeture du
+script :
+
+```html
+<div id="questionnaire-…" class="questionnaire-hote">Le questionnaire s’affiche ici, sur la page publiée.</div>
+<script>
+(function () {
+…
+})();
+</script>
+```
+
 1. Ouvrir la page dans le site, puis **Edit**.
 2. Onglet **Blocks**, section **Inner Content** : glisser **Embed Code** dans
    la page.
 3. Le bloc sélectionné, onglet **Style**, ligne **Code** : **Edit**.
-4. Tout sélectionner dans la fenêtre, remplacer par le contenu de
-   `dist/bloc.html`, puis **Save** dans la fenêtre.
+4. Dans la fenêtre, Ctrl+A pour sélectionner le texte d'exemple d'Odoo, Ctrl+V
+   pour coller le bloc, puis **Save** dans la fenêtre.
 5. **Save** en haut à droite, pour la page.
 
 En mode édition, le bloc affiche « Le questionnaire s’affiche ici, sur la page
