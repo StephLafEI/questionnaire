@@ -6,14 +6,14 @@
   "description": "Un questionnaire à score, en marque blanche : un bloc à coller dans une page, sans serveur.",
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": "^22.22.2 || ^24.15.0 || >=26"
   },
   "scripts": {
     "construire": "node scripts/construire.js",
     "test": "node --test"
   },
   "devDependencies": {
-    "jsdom": "^27.0.0",
+    "jsdom": "^31.0.1",
     "yaml": "^2.9.1"
   }
 }
