@@ -13,7 +13,7 @@ recommencer.
 
 ## Construire
 
-Node 22.22.2 ou plus récent dans la branche 22, 24.15 dans la branche 24, ou 26 : c'est ce que jsdom, qui fait tourner les tests, prend en charge.
+Node 22.22.2 ou plus récent dans la branche 22, 24.15.0 ou plus récent dans la branche 24, ou 26 et au-delà ; ni 23 ni 25. C'est la plage que jsdom, qui fait tourner les tests, prend en charge (`engines` de `package.json`).
 
 ```sh
 npm install
